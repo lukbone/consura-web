@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consura | Constructora e Inmobiliaria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            consura: {
+              dark: '#0f2537',
+              mid: '#1b3b5a',
+              light: '#f4f7fa'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Barra de navegación -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3">
+        <img src="imagenes/logo-consura.jpeg" alt="Logo Consura" class="h-12 w-auto object-contain rounded" />
+        <div class="hidden sm:block leading-tight">
+          <span class="block text-xl font-bold tracking-wider text-consura-dark">CONSURA</span>
+          <span class="block text-[11px] uppercase tracking-widest text-slate-500">Constructora e Inmobiliaria</span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#proyectos" class="hover:text-consura-dark transition">Proyectos</a>
+        <a href="#nosotros" class="hover:text-consura-dark transition">Nosotros</a>
+        <a href="#contacto" class="bg-consura-dark text-white px-4 py-2 rounded-lg hover:bg-consura-mid transition">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada (Hero) -->
+  <section id="inicio" class="relative bg-consura-dark text-white overflow-hidden">
+    <img src="imagenes/portada.jpg" alt="Ciudad Consura" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-r from-consura-dark/90 via-consura-dark/60 to-transparent"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-24 sm:py-32">
+      <span class="inline-block bg-white/15 backdrop-blur text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-4">
+        Arquitectura y Urbanismo
+      </span>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-2xl leading-tight">
+        Construyendo espacios seguros para la ciudad del futuro.
+      </h1>
+      <p class="mt-5 text-lg text-slate-200 max-w-xl">
+        Conoce el catálogo oficial de torres residenciales, áreas comunes y planos desarrollados por Consura.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#proyectos" class="bg-white text-consura-dark font-semibold px-6 py-3 rounded-lg hover:bg-slate-100 transition">
+          Ver proyectos
+        </a>
+        <a href="#nosotros" class="border border-white/40 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition">
+          Conocer Consura
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de Proyectos -->
+  <section id="proyectos" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="text-3xl font-bold text-consura-dark">Nuestros Proyectos</h2>
+        <p class="text-slate-600 mt-2">Haz clic en cualquier edificio para cotizar, elegir departamento y ver la galería completa.</p>
+      </div>
+      <div id="filtros" class="flex flex-wrap gap-2">
+        <button data-filtro="Todos" class="btn-filtro bg-consura-dark text-white px-4 py-1.5 rounded-full text-sm font-medium transition">Todos</button>
+        <button data-filtro="Entregado" class="btn-filtro bg-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-300 transition">Entregados</button>
+        <button data-filtro="En construcción" class="btn-filtro bg-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-300 transition">En construcción</button>
+      </div>
+    </div>
+
+    <div id="grid-proyectos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="nosotros" class="bg-white border-y border-slate-200 py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-bold text-consura-dark">Sobre Consura</h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Consura nace con la visión de crear arquitectura funcional, estética y segura. Cada proyecto es diseñado cuidando tanto la fachada exterior como la distribución interior de los departamentos, áreas verdes y espacios comunes.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mt-8">
+          <div class="bg-consura-light p-4 rounded-xl text-center">
+            <span id="stat-proyectos" class="block text-2xl font-bold text-consura-dark">2</span>
+            <span class="text-xs text-slate-500">Proyectos</span>
+          </div>
+          <div class="bg-consura-light p-4 rounded-xl text-center">
+            <span id="stat-pisos" class="block text-2xl font-bold text-consura-dark">51</span>
+            <span class="text-xs text-slate-500">Pisos totales</span>
+          </div>
+          <div class="bg-consura-light p-4 rounded-xl text-center">
+            <span class="block text-2xl font-bold text-consura-dark">100%</span>
+            <span class="text-xs text-slate-500">Diseño propio</span>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+        <img src="imagenes/altos-llanquihue/altos-fachadafrontal.png" alt="Altos de Llanquihue" class="w-full h-72 object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto / Footer -->
+  <footer id="contacto" class="bg-consura-dark text-slate-300 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="text-white text-xl font-bold tracking-wider">CONSURA</p>
+        <p class="text-sm text-slate-400 mt-1">Constructora e Inmobiliaria · Portafolio Oficial</p>
+      </div>
+      <p class="text-xs text-slate-400">&copy; 2026 Consura. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal del Proyecto -->
+  <div id="modal-proyecto" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <h3 id="modal-titulo" class="text-2xl font-bold text-consura-dark"></h3>
+          <p id="modal-subtitulo" class="text-sm text-slate-500"></p>
+        </div>
+        <button id="cerrar-modal" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold transition">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="flex flex-wrap gap-3 text-sm">
+          <span id="modal-estado" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-medium"></span>
+          <span id="modal-tipo" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-medium"></span>
+          <span id="modal-pisos" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-medium"></span>
+        </div>
+
+        <p id="modal-descripcion" class="text-slate-600 leading-relaxed"></p>
+
+        <!-- Módulo Comprar / Arrendar y Selector de Planta + Depto -->
+        <div id="seccion-cotizador" class="bg-consura-light border border-slate-200 rounded-2xl p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="text-lg font-bold text-consura-dark">Unidades y Precios</h4>
+              <p class="text-xs text-slate-500">Selecciona modalidad, planta y departamento disponible.</p>
+            </div>
+            <div class="inline-flex bg-slate-200 p-1 rounded-xl self-start">
+              <button id="btn-modo-comprar" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-consura-dark text-white transition">Comprar</button>
+              <button id="btn-modo-arrendar" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-consura-dark transition">Arrendar</button>
+            </div>
+          </div>
+
+          <div id="selector-tipologias" class="flex flex-wrap gap-2"></div>
+
+          <div id="detalle-unidad" class="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div class="md:col-span-2 space-y-3">
+              <p id="unidad-nombre" class="font-bold text-consura-dark text-lg"></p>
+
+              <!-- Selector compacto de Piso y Departamento -->
+              <div class="grid grid-cols-2 gap-3 max-w-sm">
+                <div>
+                  <label for="select-piso" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Piso</label>
+                  <select id="select-piso" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-consura-dark"></select>
+                </div>
+                <div>
+                  <label for="select-depto" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Depto</label>
+                  <select id="select-depto" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-consura-dark"></select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+                <span class="bg-slate-100 px-3 py-1 rounded-lg text-slate-700">
+                  <strong>Medidas:</strong> <span id="unidad-dimensiones"></span>
+                </span>
+                <span class="bg-slate-100 px-3 py-1 rounded-lg text-slate-700">
+                  <strong>Superficie:</strong> <span id="unidad-bloques"></span> bl²
+                </span>
+                <span class="bg-emerald-50 px-3 py-1 rounded-lg text-emerald-700 font-medium">
+                  <span id="unidad-disponibles"></span> disponibles
+                </span>
+              </div>
+
+              <div class="pt-1">
+                <span class="block text-xs text-slate-500 uppercase tracking-wider" id="unidad-label-precio">Valor compra desde</span>
+                <span id="unidad-precio" class="text-3xl font-extrabold text-consura-dark"></span>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <button id="btn-accion-unidad" class="bg-consura-dark hover:bg-consura-mid text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                  Solicitar reserva
+                </button>
+                <span id="mensaje-reserva" class="text-xs font-medium text-emerald-700 hidden"></span>
+              </div>
+            </div>
+            <div id="unidad-plano-box" class="bg-slate-50 rounded-lg border border-slate-200 p-2 flex items-center justify-center">
+              <img id="unidad-plano-img" src="" alt="Plano seleccionado" class="max-h-40 object-contain rounded" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Ficha Técnica Detallada -->
+        <div id="seccion-detalles">
+          <h4 class="text-lg font-bold text-consura-dark mb-3">Ficha Técnica del Edificio</h4>
+          <div id="modal-detalles" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Galería de Fotos -->
+        <div>
+          <h4 class="text-lg font-bold text-consura-dark mb-3">Galería del Proyecto</h4>
+          <div id="modal-fotos" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Planos -->
+        <div id="seccion-planos">
+          <h4 class="text-lg font-bold text-consura-dark mb-3">Todos los Planos de Planta</h4>
+          <div id="modal-planos" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cargar datos desde edificios.js -->
+  <script src="edificios.js"></script>
+  <script>
+    const grid = document.getElementById('grid-proyectos');
+    const modal = document.getElementById('modal-proyecto');
+    const selectPiso = document.getElementById('select-piso');
+    const selectDepto = document.getElementById('select-depto');
+
+    let proyectoActual = null;
+    let modoOperacion = 'comprar';
+    let indiceUnidad = 0;
+    let mapaDeptosPorPiso = {};
+
+    document.getElementById('stat-proyectos').textContent = PROYECTOS.length;
+    document.getElementById('stat-pisos').textContent = PROYECTOS.reduce((acc, p) => acc + (p.pisos || 0), 0);
+
+    // Genera mapa { piso: [lista de dptos] } soportando reglasDepto y excluidos
+    function construirMapaUnidades(u) {
+      const excluidos = new Set((u.excluidos || []).map(String));
+      const mapa = {};
+      let total = 0;
+
+      if (u.reglasDepto && u.reglasDepto.length > 0) {
+        u.reglasDepto.forEach(regla => {
+          for (let p = regla.pisoInicio; p <= regla.pisoFin; p++) {
+            const lista = [];
+            regla.terminaciones.forEach(t => {
+              const num = `${p}${String(t).padStart(2, '0')}`;
+              if (!excluidos.has(num)) {
+                lista.push(num);
+              }
+            });
+            if (lista.length > 0) {
+              mapa[p] = (mapa[p] || []).concat(lista);
+              total += lista.length;
+            }
+          }
+        });
+      } else {
+        const pIni = u.pisoInicio || 2;
+        const pFin = u.pisoFin || 13;
+        const dPorPiso = u.dptosPorPiso || 1;
+        for (let p = pIni; p <= pFin; p++) {
+          const lista = [];
+          for (let d = 1; d <= dPorPiso; d++) {
+            const num = `${p}${String(d).padStart(2, '0')}`;
+            if (!excluidos.has(num)) {
+              lista.push(num);
+            }
+          }
+          if (lista.length > 0) {
+            mapa[p] = lista;
+            total += lista.length;
+          }
+        }
+      }
+      return { mapa, total };
+    }
+
+    function renderProyectos(filtro = 'Todos') {
+      grid.innerHTML = '';
+      const lista = filtro === 'Todos' ? PROYECTOS : PROYECTOS.filter(p => p.estado === filtro);
+
+      if (lista.length === 0) {
+        grid.innerHTML = '<p class="text-slate-500 col-span-full">Aún no hay proyectos en esta categoría.</p>';
+        return;
+      }
+
+      lista.forEach(p => {
+        const minUF = p.unidades && p.unidades.length
+          ? Math.min(...p.unidades.map(u => u.precioCompraUF))
+          : null;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition cursor-pointer flex flex-col';
+        card.innerHTML = `
+          <div class="relative h-56 overflow-hidden">
+            <img src="${p.portada}" alt="${p.nombre}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 bg-consura-dark/90 text-white text-xs font-semibold px-3 py-1 rounded-full">${p.estado}</span>
+            ${minUF ? `<span class="absolute bottom-3 right-3 bg-white/95 text-consura-dark text-xs font-bold px-3 py-1 rounded-full shadow">Desde ${minUF.toLocaleString('es-CL')} UF</span>` : ''}
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-xl font-bold text-consura-dark">${p.nombre}</h3>
+            <p class="text-xs text-slate-500 mt-1">${p.ubicacion}</p>
+            <p class="text-sm text-slate-600 mt-3 line-clamp-2 flex-1">${p.descripcion}</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-consura-dark">
+              <span>${p.tipo} · ${p.pisos} pisos</span>
+              <span class="text-blue-700">Ver ficha &rarr;</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => abrirModal(p));
+        grid.appendChild(card);
+      });
+    }
+
+    function actualizarBotonAccion() {
+      const depto = selectDepto.value;
+      const btn = document.getElementById('btn-accion-unidad');
+      btn.textContent = modoOperacion === 'comprar'
+        ? `Comprar Depto ${depto}`
+        : `Arrendar Depto ${depto}`;
+    }
+
+    function cargarDeptosDelPiso(piso) {
+      selectDepto.innerHTML = '';
+      const lista = mapaDeptosPorPiso[piso] || [];
+      lista.forEach(num => {
+        const opt = document.createElement('option');
+        opt.value = num;
+        opt.textContent = `Depto ${num}`;
+        selectDepto.appendChild(opt);
+      });
+      actualizarBotonAccion();
+    }
+
+    function actualizarCotizador() {
+      const seccionCotizador = document.getElementById('seccion-cotizador');
+      if (!proyectoActual || !proyectoActual.unidades || proyectoActual.unidades.length === 0) {
+        seccionCotizador.classList.add('hidden');
+        return;
+      }
+      seccionCotizador.classList.remove('hidden');
+
+      const btnComprar = document.getElementById('btn-modo-comprar');
+      const btnArrendar = document.getElementById('btn-modo-arrendar');
+
+      if (modoOperacion === 'comprar') {
+        btnComprar.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-consura-dark text-white transition';
+        btnArrendar.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-consura-dark transition';
+      } else {
+        btnArrendar.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold bg-consura-dark text-white transition';
+        btnComprar.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-consura-dark transition';
+      }
+
+      const contTipologias = document.getElementById('selector-tipologias');
+      contTipologias.innerHTML = proyectoActual.unidades.map((u, i) => `
+        <button data-idx="${i}" class="btn-tipologia px-4 py-2 rounded-xl text-sm font-semibold border transition ${
+          i === indiceUnidad
+            ? 'bg-consura-dark text-white border-consura-dark'
+            : 'bg-white text-slate-700 border-slate-300 hover:border-consura-dark'
+        }">
+          ${u.tipologia}
+        </button>
+      `).join('');
+
+      contTipologias.querySelectorAll('.btn-tipologia').forEach(btn => {
+        btn.addEventListener('click', () => {
+          indiceUnidad = Number(btn.dataset.idx);
+          document.getElementById('mensaje-reserva').classList.add('hidden');
+          actualizarCotizador();
+        });
+      });
+
+      const u = proyectoActual.unidades[indiceUnidad];
+      const resultado = construirMapaUnidades(u);
+      mapaDeptosPorPiso = resultado.mapa;
+
+      const pisosDisponibles = Object.keys(mapaDeptosPorPiso).map(Number).sort((a, b) => a - b);
+      selectPiso.innerHTML = '';
+      pisosDisponibles.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = `Piso ${p}`;
+        selectPiso.appendChild(opt);
+      });
+      if (pisosDisponibles.length > 0) {
+        cargarDeptosDelPiso(pisosDisponibles[0]);
+      }
+
+      document.getElementById('unidad-nombre').textContent = u.nombre;
+      document.getElementById('unidad-dimensiones').textContent = u.dimensiones;
+      document.getElementById('unidad-bloques').textContent = u.bloquesCuadrados;
+      document.getElementById('unidad-disponibles').textContent = resultado.total;
+
+      if (modoOperacion === 'comprar') {
+        document.getElementById('unidad-label-precio').textContent = 'Precio de compra';
+        document.getElementById('unidad-precio').textContent = `${u.precioCompraUF.toLocaleString('es-CL')} UF`;
+      } else {
+        document.getElementById('unidad-label-precio').textContent = 'Valor de arriendo mensual';
+        document.getElementById('unidad-precio').textContent = `${u.precioArriendoUF.toLocaleString('es-CL')} UF / mes`;
+      }
+
+      const planoBox = document.getElementById('unidad-plano-box');
+      if (u.plano) {
+        planoBox.classList.remove('hidden');
+        document.getElementById('unidad-plano-img').src = u.plano;
+      } else {
+        planoBox.classList.add('hidden');
+      }
+    }
+
+    selectPiso.addEventListener('change', () => {
+      cargarDeptosDelPiso(Number(selectPiso.value));
+      document.getElementById('mensaje-reserva').classList.add('hidden');
+    });
+
+    selectDepto.addEventListener('change', () => {
+      actualizarBotonAccion();
+      document.getElementById('mensaje-reserva').classList.add('hidden');
+    });
+
+    function abrirModal(p) {
+      proyectoActual = p;
+      modoOperacion = 'comprar';
+      indiceUnidad = 0;
+      document.getElementById('mensaje-reserva').classList.add('hidden');
+
+      document.getElementById('modal-titulo').textContent = p.nombre;
+      document.getElementById('modal-subtitulo').textContent = p.ubicacion;
+      document.getElementById('modal-estado').textContent = p.estado;
+      document.getElementById('modal-tipo').textContent = p.tipo;
+      document.getElementById('modal-pisos').textContent = `${p.pisos} pisos`;
+      document.getElementById('modal-descripcion').textContent = p.descripcion;
+
+      actualizarCotizador();
+
+      const seccionDetalles = document.getElementById('seccion-detalles');
+      const contDetalles = document.getElementById('modal-detalles');
+      if (p.detalles && p.detalles.length > 0) {
+        seccionDetalles.classList.remove('hidden');
+        contDetalles.innerHTML = p.detalles.map(d => `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 flex justify-between gap-2 text-sm">
+            <span class="font-semibold text-consura-dark">${d.etiqueta}</span>
+            <span class="text-slate-600 text-right">${d.valor}</span>
+          </div>
+        `).join('');
+      } else {
+        seccionDetalles.classList.add('hidden');
+      }
+
+      const contFotos = document.getElementById('modal-fotos');
+      contFotos.innerHTML = (p.fotos || []).map(f => `
+        <figure class="bg-slate-50 rounded-xl overflow-hidden border border-slate-200">
+          <img src="${f.archivo}" alt="${f.titulo}" class="w-full h-52 object-cover" />
+          <figcaption class="px-3 py-2 text-xs text-slate-600 font-medium">${f.titulo}</figcaption>
+        </figure>
+      `).join('');
+
+      const seccionPlanos = document.getElementById('seccion-planos');
+      const contPlanos = document.getElementById('modal-planos');
+      if (p.planos && p.planos.length > 0) {
+        seccionPlanos.classList.remove('hidden');
+        contPlanos.innerHTML = p.planos.map(pl => `
+          <figure class="bg-slate-50 rounded-xl overflow-hidden border border-slate-200">
+            <img src="${pl.archivo}" alt="${pl.titulo}" class="w-full h-64 object-contain bg-slate-900/5 p-2" />
+            <figcaption class="px-3 py-2 text-xs text-slate-600 font-medium">${pl.titulo}</figcaption>
+          </figure>
+        `).join('');
+      } else {
+        seccionPlanos.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('btn-modo-comprar').addEventListener('click', () => {
+      modoOperacion = 'comprar';
+      document.getElementById('mensaje-reserva').classList.add('hidden');
+      actualizarCotizador();
+    });
+
+    document.getElementById('btn-modo-arrendar').addEventListener('click', () => {
+      modoOperacion = 'arrendar';
+      document.getElementById('mensaje-reserva').classList.add('hidden');
+      actualizarCotizador();
+    });
+
+    document.getElementById('btn-accion-unidad').addEventListener('click', () => {
+      const msg = document.getElementById('mensaje-reserva');
+      msg.textContent = `¡Depto ${selectDepto.value} solicitado (demo)!`;
+      msg.classList.remove('hidden');
+    });
+
+    document.getElementById('cerrar-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    document.querySelectorAll('.btn-filtro').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-filtro').forEach(b => {
+          b.classList.remove('bg-consura-dark', 'text-white');
+          b.classList.add('bg-slate-200', 'text-slate-700');
+        });
+        btn.classList.remove('bg-slate-200', 'text-slate-700');
+        btn.classList.add('bg-consura-dark', 'text-white');
+        renderProyectos(btn.dataset.filtro);
+      });
+    });
+
+    renderProyectos();
+  </script>
+</body>
+</html>
